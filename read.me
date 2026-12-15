@@ -1,0 +1,37 @@
+# ISS Tracker
+
+A short Python script that prints where the International Space Station is right now: its latitude, longitude, altitude and speed, plus a Google Maps link to the spot.
+
+## Example output
+
+    ISS position at 2026-12-14 04:08:16 UTC
+      Latitude : 50.1755° N
+      Longitude: 129.2629° W
+      Altitude : 418.3 km
+      Speed    : 7.66 km/s (27,576 km/h)
+      Map      : https://www.google.com/maps?q=50.1755,-129.2629
+      (orbit data is 0.4 days old)
+
+## Requirements
+
+- Python 3.8+
+- [Skyfield](https://rhodesmill.org/skyfield/)
+
+## Install
+
+    pip install skyfield
+
+## Usage
+
+    python iss_tracker.py
+
+## How it works
+
+1. The script downloads the ISS's latest orbit data (a TLE, NORAD ID 25544) from [CelesTrak](https://celestrak.org) and saves it as `iss.tle`.
+2. Skyfield uses that data to work out where the ISS is at the current moment, then converts the result to latitude, longitude and altitude.
+3. If you run the script again within 2 hours, it uses the saved file instead of downloading again. CelesTrak asks users not to download too often.
+
+## Notes
+
+- Positions are most accurate when the orbit data is fresh. If the last line says the data is more than a few days old, delete `iss.tle` and run the script again.
+- Add `iss.tle` to your `.gitignore` so the cached file doesn't get committed.
